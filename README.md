@@ -52,3 +52,19 @@ the default value, with no error.
 - PathVariable says WHICH resource: `/bank/account/101`
 - RequestParam says HOW to filter: `/bank/transactions?type=debit`
 - Both are written before the method parameter, not before the request body.
+
+## @Service
+It marks the business logic layer. It tells Spring to create the object of
+this class at startup. The rules live in one place (for example, the minimum
+opening balance of 500 in `AccountService`), so they are not copied into every
+controller method, and they can be tested without an HTTP request.
+
+## Constructor injection
+The controller declares the service as a `private final` field and receives it
+through its constructor. Spring creates the `AccountService` object and passes
+it in, so I never write `new AccountService()`.
+
+## Flow of POST /bank/account
+Client -> `AccountController` (`@RequestBody` converts the JSON into a
+`CreateAccountRequest`) -> `AccountService.createAccount(holderName,
+initialBalance)` -> response returned to the client.

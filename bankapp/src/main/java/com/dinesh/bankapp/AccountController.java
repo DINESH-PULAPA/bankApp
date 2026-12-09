@@ -5,6 +5,13 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 public class AccountController {
 
+    private  final AccountService accountService;
+
+    public AccountController(AccountService accountService)
+    {
+        this.accountService = accountService;
+    }
+
     @GetMapping("/bank/account")
     public AccountResponse account()
     {
@@ -12,10 +19,12 @@ public class AccountController {
         return new AccountResponse(c.getAccountNumber(),c.getHolderName());
     }
 
+
+
     @PostMapping("/bank/account")
     public String account(@RequestBody CreateAccountRequest request)
     {
-        return "Account Created for "+request.getHolderName()+" with balance " + request.getInitialBalance();
+        return accountService.createAccount(request.getHolderName(),request.getInitialBalance());
     }
 
     @GetMapping("/bank/account/{accountNumber}")

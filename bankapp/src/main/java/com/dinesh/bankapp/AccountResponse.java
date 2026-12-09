@@ -1,5 +1,5 @@
 package com.dinesh.bankapp;
-
+//DTO
 public class AccountResponse
 {
     private long accountNumber;
