@@ -29,3 +29,26 @@ Java object. The class needs a no-argument constructor and setter methods.
 The JSON keys must match the setter names (`setHolderName` maps to
 `holderName`). If a key doesn't match, Spring gives no error, and the field
 keeps its default value (`null` for a String, `0.0` for a double).
+
+## @PathVariable
+It reads a value from the URL path. It identifies one resource, so it is
+always required.
+Example: `GET /bank/account/{accountNumber}` fetches one account.
+The placeholder name in the mapping must match the Java parameter name, or I
+write it explicitly: `@PathVariable("accountNumber") long id`.
+Spring converts the text to the parameter type (for example to `long`). If the
+conversion fails, it returns 400 Bad Request.
+
+## @RequestParam
+It reads a value from the query string after the `?`. It is used to filter,
+sort, or page a list.
+Example: `GET /bank/transactions?type=debit`.
+It is required by default. It becomes optional with `defaultValue` or
+`required = false`. If a required one is missing, Spring returns 400 Bad Request.
+The query key must match the Java parameter name, or Spring ignores it and uses
+the default value, with no error.
+
+## PathVariable vs RequestParam
+- PathVariable says WHICH resource: `/bank/account/101`
+- RequestParam says HOW to filter: `/bank/transactions?type=debit`
+- Both are written before the method parameter, not before the request body.
