@@ -1,9 +1,6 @@
 package com.dinesh.bankapp;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class AccountController {
@@ -20,4 +17,17 @@ public class AccountController {
     {
         return "Account Created for "+request.getHolderName()+" with balance " + request.getInitialBalance();
     }
+
+    @GetMapping("/bank/account/{accountNumber}")
+    public String fetchAccount(@PathVariable long accountNumber)
+    {
+        return "Fetching Account " + accountNumber;
+    }
+
+    @GetMapping("/bank/transactions")
+    public String fetchTransaction(@RequestParam(defaultValue = "all") String type)
+    {
+        return "Showing " +type+ " transactions";
+    }
+
 }
